@@ -1,0 +1,157 @@
+:root {
+  color-scheme: light;
+  --hud-bg: rgba(15, 23, 42, 0.85);
+  --hud-fg: #f1f5f9;
+  --hud-accent: #38bdf8;
+  --hud-ok: #22c55e;
+  --hud-bad: #ef4444;
+  --hud-button: #1e293b;
+  --hud-button-active: #38bdf8;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body,
+#root {
+  margin: 0;
+  padding: 0;
+  height: 100%;
+  width: 100%;
+  background: #0f172a;
+  font-family:
+    'Inter',
+    system-ui,
+    -apple-system,
+    'Segoe UI',
+    Roboto,
+    sans-serif;
+  color: var(--hud-fg);
+  overflow: hidden;
+}
+
+.app-root {
+  position: relative;
+  width: 100%;
+  height: 100%;
+}
+
+.app-canvas {
+  position: absolute;
+  inset: 0;
+}
+
+.app-canvas canvas {
+  cursor: crosshair;
+}
+
+.hud {
+  position: absolute;
+  left: 0;
+  right: 0;
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  background: var(--hud-bg);
+  color: var(--hud-fg);
+  padding: 0.6rem 1rem;
+  pointer-events: auto;
+  user-select: none;
+}
+
+.hud-top {
+  top: 0;
+}
+
+.hud-bottom {
+  bottom: 0;
+  justify-content: space-between;
+}
+
+.hud-title {
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  font-size: 1rem;
+}
+
+.hud-stats {
+  font-size: 0.85rem;
+  opacity: 0.9;
+}
+
+.hud-mode {
+  margin-left: auto;
+  font-size: 0.85rem;
+  opacity: 0.85;
+}
+
+.hud-mode-ok {
+  color: var(--hud-ok);
+}
+
+.hud-mode-bad {
+  color: var(--hud-bad);
+}
+
+.hud-toolbar {
+  display: flex;
+  gap: 0.5rem;
+}
+
+.hud-tool {
+  border: 1px solid #334155;
+  background: var(--hud-button);
+  color: inherit;
+  padding: 0.45rem 0.9rem;
+  border-radius: 0.4rem;
+  font-size: 0.9rem;
+  cursor: pointer;
+  transition:
+    background 0.15s ease,
+    transform 0.05s ease;
+}
+
+.hud-tool:hover {
+  background: #334155;
+}
+
+.hud-tool:active {
+  transform: translateY(1px);
+}
+
+.hud-tool-active {
+  background: var(--hud-button-active);
+  color: #0f172a;
+  border-color: var(--hud-button-active);
+  font-weight: 600;
+}
+
+.hud-reset {
+  border: 1px solid #b91c1c;
+  background: #7f1d1d;
+  color: #fecaca;
+  padding: 0.45rem 0.9rem;
+  border-radius: 0.4rem;
+  cursor: pointer;
+  font-size: 0.9rem;
+}
+
+.hud-reset:hover {
+  background: #b91c1c;
+}
+
+.hud-rotate {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+}
+
+.hud-rotate-label {
+  font-weight: 400;
+  font-size: 0.78rem;
+  opacity: 0.85;
+  border-left: 1px solid #475569;
+  padding-left: 0.5rem;
+}
